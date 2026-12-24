@@ -1,0 +1,57 @@
+@startuml
+' Концептуальная модель партии. Классы описывают предметную область.
+' FR-01–03, FR-08–10, FR-12–13, FR-16–25.
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam classAttributeIconSize 0
+skinparam nodesep 86
+skinparam ranksep 65
+hide circle
+hide methods
+
+class "Пресет" as Preset <<entity>> {
+  название
+  начальная дата
+  правила симуляции
+}
+class "Партия" as Game <<entity>> {
+  текущая дата
+  государство игрока
+}
+class "Переговоры" as Talks <<entity>> {
+  участники
+  история переписки
+}
+class "Ход" as Turn <<entity>> {
+  номер
+  начальная дата
+  конечная дата
+}
+class "Модель ИИ" as Model <<entity>> {
+  название
+  поставщик
+}
+class "Распоряжение" as Order <<entity>> {
+  текст
+}
+class "Мировое событие" as Event <<entity>> {
+  дата
+  заголовок
+  описание
+}
+class "Изменение границ" as Change <<entity>> {
+  регион
+  прежнее государство
+  новое государство
+}
+
+Preset "1" -right- "0..*  " Game
+Game "1" *-right- "0..*  " Talks
+Game "1" *-down- "0..*  " Turn
+Model "1" -right- "0..*  " Turn
+Talks "0..*  " -- "0..*  " Turn : < учитывает
+Turn "1  " *-- "0..*  " Order
+Turn "1  " *-- "0..*  " Event
+Event "1" *-- "0..*  " Change
+@enduml

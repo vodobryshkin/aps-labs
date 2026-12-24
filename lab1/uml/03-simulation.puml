@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 48
+
+' Граница охватывает только расчёт. Игрок уже выбрал период и задал распоряжения.
+rectangle "Подсистема\nуправления партиями" as Game <<actor>>
+rectangle "Симуляция · Расчёт хода" {
+  usecase "Рассчитать ход\n<size:11>FR-20–22, FR-25</size>" as Turn
+}
+rectangle "Подсистема\nдипломатии" as Diplomacy <<actor>>
+rectangle "Внешний\nсервис ИИ" as AI <<actor>>
+
+Game -- Turn
+Turn -- Diplomacy
+Turn -- AI
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 255
+hide footbox
+
+actor "Игрок" as User
+participant "Управление\nпартиями" as Game
+participant "Расчёт хода" as Sim
+participant "Дипломатия" as Dip
+participant "Внешний\nсервис ИИ" as AI
+
+User -> Game : Завершить ход\n(выбранный период)
+Game -> Sim : Рассчитать ход (номер хода, период,\nправила, мир, история, распоряжения)
+Sim -> Dip : Запросить итоги переговоров
+Dip --> Sim : Договорённости сторон
+Sim -> AI : Смоделировать мировые события\nс учётом контекста партии
+alt Получен ответ
+  AI --> Sim : События и изменения на карте
+  Sim -> Sim : Проверить номер хода,\nдаты событий и регионы
+  alt Данные корректны
+    Sim --> Game : Результат хода
+    Game -> Game : Сохранить дату, карту и хронику\nкак единое целое
+    Game --> User : Показать новую карту и хронику
+    opt Повторная доставка ответа
+      AI --> Sim : Ответ для того же хода
+      Sim -> Sim : Игнорировать уже принятый результат
+    end
+  else Дата вне периода или неизвестный регион
+    Sim --> Game : Некорректные данные
+    Game --> User : Ход отклонён. Распоряжения\nсохранены, можно повторить
+  end
+else Сервис ИИ не ответил в срок
+  Sim -> Sim : Сохранить распоряжения для повтора
+  Sim --> Game : Время ожидания истекло
+  Game --> User : Ход не завершён. Распоряжения\nсохранены, можно повторить
+end
+@enduml

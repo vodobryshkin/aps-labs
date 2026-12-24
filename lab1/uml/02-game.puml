@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 64
+
+actor "Игрок" as Player
+rectangle "Pax Historia · Проведение партии" {
+  usecase "Начать партию\n<size:11>FR-07, FR-08</size>" as Start
+  usecase "Продолжить партию\n<size:11>FR-11</size>" as Resume
+  usecase "Выбрать модель ИИ\n<size:11>FR-09</size>" as SelectModel
+  usecase "Получить совет\n<size:11>FR-14, FR-15</size>" as Advice
+  usecase "Провести переговоры\n<size:11>FR-16–18</size>" as Talk
+  usecase "Подготовить распоряжения\n<size:11>FR-12</size>" as Orders
+  usecase "Завершить ход\n<size:11>FR-19</size>" as Turn
+  usecase "Изучить хронику и карту\n<size:11>FR-23, FR-24</size>" as Review
+  usecase "Изменить или удалить\nраспоряжение\n<size:11>FR-13</size>" as Edit
+  usecase "Рассчитать ход\n<size:11>FR-20–22, FR-25</size>" as Simulate
+  usecase "Сохранить результат хода\n<size:11>FR-10</size>" as Save
+  usecase "Обновить границы\nгосударств\n<size:11>FR-24</size>" as Borders
+  Orders <.. Edit : <<extend>>
+  Turn ..> Simulate : <<include>>
+  Turn ..> Save : <<include>>
+  Turn <.. Borders : <<extend>>
+  ' Связи служат только для размещения элементов на листе.
+  Start -[hidden]left- Resume
+  Resume -[hidden]left- SelectModel
+  SelectModel -[hidden]left- Orders
+  Orders -[hidden]left- Advice
+  Advice -[hidden]left- Talk
+  Talk -[hidden]left- Turn
+  Turn -[hidden]left- Review
+}
+rectangle "Каталог пресетов" as Catalog <<actor>>
+rectangle "Внешний сервис ИИ" as AI <<actor>>
+
+Player -- Start
+Player -- Resume
+Player -- SelectModel
+Player -- Advice
+Player -- Talk
+Player -- Orders
+Player -- Turn
+Player -- Review
+Start --- Catalog
+Advice --- AI
+Talk --- AI
+Simulate -- AI
+@enduml

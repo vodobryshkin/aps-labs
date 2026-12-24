@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 48
+
+actor "Игрок" as Player
+actor "Автор\nпресета" as Author
+actor "Модератор" as Moderator
+
+rectangle "Pax Historia" {
+  usecase "Сыграть партию\n<size:11>FR-07–25</size>" as Play
+  usecase "Проверить баланс\nи расход токенов\n<size:11>FR-26</size>" as Balance
+  usecase "Оформить подписку\n<size:11>FR-27, FR-28</size>" as Subscribe
+  usecase "Создать пресет\n<size:11>FR-01–03</size>" as Create
+  usecase "Запустить пробную партию\n<size:11>FR-04</size>" as Test
+  usecase "Опубликовать пресет\n<size:11>FR-05</size>" as Publish
+  usecase "Ограничить доступ\nк пресету\n<size:11>FR-06</size>" as Restrict
+}
+
+rectangle "Внешний сервис ИИ" as AI <<actor>>
+rectangle "Платёжный сервис" as Payment <<actor>>
+
+Player -- Play
+Player -- Balance
+Player -- Subscribe
+Author -- Create
+Author -- Test
+Author -- Publish
+Moderator -- Restrict
+Play -- AI
+Subscribe -- Payment
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam packageStyle rectangle
+skinparam nodesep 26
+skinparam ranksep 48
+
+' Второй уровень. В границу входят редактор и управление публикациями.
+' FR-01–03 описывают подготовку пресета, FR-04–06 — проверку и публикацию.
+actor "Автор\nпресета" as Author
+actor "Модератор" as Moderator
+
+rectangle "Управление пресетами" {
+  usecase "Создать пресет" as Create
+  usecase "Запустить пробную\nпартию" as Test
+  usecase "Опубликовать пресет" as Publish
+  usecase "Ограничить доступ\nк пресету" as Restrict
+  Create -[hidden]left- Test
+  Test -[hidden]left- Publish
+  Publish -[hidden]left- Restrict
+}
+
+rectangle "Подсистема\nпроведения партии" as Game <<actor>>
+rectangle "Каталог пресетов" as Catalog <<actor>>
+
+Author -- Create
+Author -- Test
+Author -- Publish
+Moderator -- Restrict
+Test -- Game
+Publish -- Catalog
+Restrict -- Catalog
+@enduml
