@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+left to right direction
+class Order <<entity>> {
+  id
+  quantity
+  filledQuantity
+  secCode
+  + getRemainingQuantity()
+}
+class OrderMapper <<mapper>> {
+  + toResponse(order)
+}
+class OrderResponse <<DTO>> {
+  id
+  secCode
+  remainingQuantity
+}
+Order <.. OrderMapper : читает
+OrderMapper ..> OrderResponse : создаёт
+@enduml

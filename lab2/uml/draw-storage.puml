@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+skinparam ranksep 38
+class "Результат жеребьёвки" as Draw {
+  турнир
+  версия состава
+  корзины и группы
+}
+class "Хранилище жеребьёвок" as Repo <<repository>> {
+  + сохранить(результат)
+  + найти(турнир)
+}
+class "Документ хранения" as Doc {
+  версия формата
+  данные жеребьёвки
+}
+Repo ..> Draw : восстанавливает
+Repo ..> Doc : формирует
+@enduml

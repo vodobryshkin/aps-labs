@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 16
+skinparam sequenceMessageAlign center
+hide footbox
+actor "Пользователь" as User
+participant "Поле ввода" as Input
+participant "Диалог" as Dialog
+participant "Окно редактора" as Window
+User -> Input : Esc
+alt Список подсказок открыт
+  Input -> Input : Скрыть подсказки
+else Подсказок нет
+  Input -> Dialog : Передать Esc
+  alt Диалог разрешено закрыть
+    Dialog -> Dialog : Закрыть диалог
+  else Диалог пропускает событие
+    Dialog -> Window : Передать Esc
+    Window -> Window : Отменить выделение
+  end
+end
+@enduml

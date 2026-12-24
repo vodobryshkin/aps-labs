@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequenceMessageFontSize 17
+skinparam sequenceParticipantFontSize 17
+skinparam sequenceGroupHeaderFontSize 16
+skinparam sequenceGroupFontSize 16
+actor "Клиент" as Client
+participant "Фильтр\nаутентификации" as Auth
+participant "Фильтр\nавторизации" as Access
+participant "Контроллер" as C
+Client -> Auth : Запрос с токеном
+alt Токен недействителен
+  Auth --> Client : 401
+else Личность установлена
+  Auth -> Access : Передать запрос дальше
+  alt Нет права на операцию
+    Access --> Auth : 403
+  else Операция разрешена
+    Access -> C : Выполнить операцию
+    C --> Access : Результат
+    Access --> Auth : Результат
+  end
+  Auth --> Client : Ответ
+end
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 16
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+skinparam ranksep 34
+class "Отслеживание заказа" as App
+interface "Статус доставки" as Status {
+  + получитьСтатус(номерОтправления)
+}
+class "Адаптер службы А" as A
+class "Адаптер службы Б" as B
+class "API службы А" as ApiA <<external>>
+class "API службы Б" as ApiB <<external>>
+App --> Status
+Status <|.. A
+Status <|.. B
+A --> ApiA
+B --> ApiB
+@enduml
